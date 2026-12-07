@@ -5,9 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hồ Sơ Minh Chứng & Báo Cáo - Nhóm 3 (67KTD3) - Đại học Thủy Lợi</title>
-    <!-- Tải thư viện xử lý Excel & Word -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+    <!-- Chỉ tải thư viện đọc Excel nhẹ, file Word sẽ tải lười khi cần -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.mini.min.js" defer></script>
     <style>
          :root {
             --tlu-blue: #003b73;
@@ -26,7 +25,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
         }
         
         html {
@@ -110,7 +109,6 @@
             color: var(--text-main);
             font-weight: 600;
             font-size: 0.92rem;
-            transition: 0.15s;
             padding: 6px 0;
             border-bottom: 2px solid transparent;
         }
@@ -123,15 +121,19 @@
         
         .hero {
             margin-top: 66px;
-            min-height: 75vh;
+            min-height: 72vh;
             position: relative;
-            background: linear-gradient(135deg, rgba(0, 42, 84, 0.92), rgba(0, 114, 188, 0.85)), url('assets/banner-tlu.jpg') center/cover no-repeat;
+            background: linear-gradient(135deg, #002a54 0%, #0066a1 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             color: white;
             padding: 50px 20px;
+        }
+        
+        .hero.has-bg {
+            background: linear-gradient(135deg, rgba(0, 42, 84, 0.90), rgba(0, 114, 188, 0.82)), url('assets/banner-tlu.jpg') center/cover no-repeat;
         }
         
         .hero-inner {
@@ -177,13 +179,11 @@
             border-radius: 8px;
             font-weight: 700;
             text-decoration: none;
-            transition: 0.2s;
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
         }
         
         .btn-primary:hover {
             background: #fbbf24;
-            transform: translateY(-2px);
         }
         
         .btn-outline {
@@ -194,7 +194,6 @@
             border-radius: 8px;
             font-weight: 600;
             text-decoration: none;
-            transition: 0.2s;
         }
         
         .btn-outline:hover {
@@ -205,12 +204,12 @@
         .section {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 64px 24px;
+            padding: 60px 24px;
         }
         
         .section-header {
             text-align: center;
-            margin-bottom: 38px;
+            margin-bottom: 36px;
         }
         
         .section-header .tag {
@@ -232,7 +231,7 @@
         .section-header p {
             color: var(--text-muted);
             max-width: 680px;
-            margin: 10px auto 0;
+            margin: 8px auto 0;
         }
         
         .info-grid {
@@ -252,7 +251,7 @@
         .team-card {
             background: var(--surface);
             border-radius: 14px;
-            padding: 28px;
+            padding: 26px;
             box-shadow: var(--shadow-sm);
         }
         
@@ -267,7 +266,7 @@
         .advisor-card h3,
         .team-card h3 {
             color: var(--tlu-blue);
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             margin-bottom: 16px;
         }
         
@@ -296,7 +295,6 @@
             color: var(--text-main);
             margin-top: 3px;
         }
-        /* Link Profile gạch chân dùng chung cho Giảng viên & Thành viên */
         
         .profile-link {
             color: var(--tlu-blue);
@@ -304,7 +302,6 @@
             text-decoration-thickness: 2px;
             text-underline-offset: 3px;
             text-decoration-color: var(--tlu-cyan);
-            transition: color 0.15s ease;
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -315,7 +312,6 @@
             color: var(--tlu-cyan);
             text-decoration-color: var(--tlu-gold);
         }
-        /* Thẻ danh sách thành viên nhóm (Bố cục chuẩn bản đầu tiên) */
         
         .member-list {
             display: grid;
@@ -358,7 +354,7 @@
             color: var(--text-muted);
             margin-top: 2px;
         }
-        /* ================= MỤC BÁO CÁO WORD + GEMINI AI ================= */
+        /* ================= MỤC BÁO CÁO WORD + AI SIÊU TỐC ================= */
         
         .report-section {
             background: #ffffff;
@@ -376,7 +372,7 @@
             padding: 14px 18px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         
         .search-box {
@@ -428,7 +424,7 @@
             flex-wrap: wrap;
         }
         
-        .btn-gemini {
+        .btn-ai {
             background: linear-gradient(135deg, #1d4ed8, #7c3aed);
             color: white;
             border: none;
@@ -442,7 +438,7 @@
             gap: 7px;
         }
         
-        .btn-gemini:hover {
+        .btn-ai:hover {
             filter: brightness(1.08);
         }
         
@@ -464,64 +460,23 @@
             background: var(--tlu-blue);
             color: white;
         }
+        /* Khung Trợ lý Hỏi Đáp & Tóm Tắt tức thì */
         
-        .gemini-panel {
+        .ai-panel {
             background: #f8fafc;
             border: 1px solid #bfdbfe;
             border-left: 5px solid #2563eb;
             border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
         }
         
-        .gemini-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #dbeafe;
-        }
-        
-        .gemini-header h4 {
-            color: #1e3a8a;
-            font-size: 1.05rem;
-        }
-        
-        .api-key-bar {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        
-        .api-key-bar input {
-            padding: 6px 10px;
-            border: 1px solid #93c5fd;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            width: 210px;
-        }
-        
-        .api-key-bar button {
-            background: #1e40af;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        
-        .gemini-ask-row {
+        .ai-ask-row {
             display: flex;
             gap: 10px;
-            margin-top: 10px;
         }
         
-        .gemini-ask-row input {
+        .ai-ask-row input {
             flex: 1;
             padding: 11px 14px;
             border: 1px solid #93c5fd;
@@ -530,7 +485,7 @@
             outline: none;
         }
         
-        .gemini-ask-row button {
+        .ai-ask-row button {
             background: #2563eb;
             color: white;
             border: none;
@@ -540,7 +495,7 @@
             cursor: pointer;
         }
         
-        .gemini-suggestions {
+        .ai-suggestions {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
@@ -561,7 +516,7 @@
             background: #dbeafe;
         }
         
-        .gemini-output {
+        .ai-output {
             margin-top: 14px;
             background: white;
             border: 1px solid #dbeafe;
@@ -573,12 +528,26 @@
             display: none;
         }
         
+        .ai-output h4 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+        
+        .ai-output ul {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+        
+        .ai-output li {
+            margin-bottom: 6px;
+        }
+        
         .word-viewer {
             background: #ffffff;
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 28px 34px;
-            max-height: 550px;
+            padding: 26px 32px;
+            max-height: 520px;
             overflow-y: auto;
             font-size: 0.96rem;
             line-height: 1.7;
@@ -638,13 +607,11 @@
             border-radius: 12px;
             padding: 18px;
             cursor: pointer;
-            transition: border-color 0.15s, transform 0.15s;
             text-align: left;
         }
         
         .sheet-card:hover {
             border-color: var(--tlu-cyan);
-            transform: translateY(-2px);
         }
         
         .sheet-card.active {
@@ -949,7 +916,7 @@
             <ul class="nav-links">
                 <li><a href="#trang-chu">Trang chủ</a></li>
                 <li><a href="#gioi-thieu">Giới thiệu</a></li>
-                <li><a href="#bao-cao">Báo cáo & Gemini AI</a></li>
+                <li><a href="#bao-cao">Báo cáo</a></li>
                 <li><a href="#tai-lieu">Tài liệu (Excel)</a></li>
                 <li><a href="#minh-chung">Minh chứng</a></li>
             </ul>
@@ -964,7 +931,7 @@
             <p>Cổng lưu trữ báo cáo chuyên đề, dữ liệu khảo sát thực tế, bảng biến động giá và thư viện hình ảnh – video minh chứng của Nhóm 3, Trường Đại học Thủy Lợi.</p>
             <div class="hero-actions">
                 <a href="#tai-lieu" class="btn-primary">Xem hồ sơ minh chứng</a>
-                <a href="#bao-cao" class="btn-outline">Đọc báo cáo & Hỏi Gemini AI</a>
+                <a href="#bao-cao" class="btn-outline">Đọc báo cáo & Hỏi đáp</a>
             </div>
         </div>
     </section>
@@ -1004,7 +971,6 @@
 
             <div class="team-card">
                 <h3>👥 Danh Sách Thành Viên Nhóm 3 (6 Thành Viên)</h3>
-                <!-- Dựng sẵn 6 thẻ thành viên ngay trong HTML để hiển thị tức thì và không bao giờ bị mất -->
                 <div id="member-list" class="member-list">
                     <div class="member-item">
                         <div class="member-num">1</div>
@@ -1053,13 +1019,13 @@
         </div>
     </section>
 
-    <!-- MỤC BÁO CÁO WORD + GEMINI AI -->
+    <!-- MỤC BÁO CÁO WORD + AI CỤC BỘ TỨC THÌ (KHÔNG ĐỢI MẠNG) -->
     <section id="bao-cao" class="report-section">
         <div class="section">
             <div class="section-header">
-                <span class="tag">Báo cáo tổng hợp & Trợ lý AI</span>
-                <h2>Nội Dung Báo Cáo & Hỏi Đáp Cùng Gemini AI</h2>
-                <p>Tìm kiếm nhanh từ khóa trong file <code>baocao.docx</code> hoặc nhờ Gemini AI tóm tắt và trả lời thắc mắc.</p>
+                <span class="tag">Báo cáo tổng hợp & Tra cứu thông minh</span>
+                <h2>Nội Dung Báo Cáo & Hỏi Đáp Nhanh (0ms)</h2>
+                <p>Tìm kiếm từ khóa trong file <code>baocao.docx</code>, xem tóm tắt ý chính hoặc đặt câu hỏi để trích xuất số liệu tức thì.</p>
             </div>
 
             <div class="report-toolbar">
@@ -1072,37 +1038,30 @@
                 </div>
 
                 <div class="report-actions">
-                    <button class="btn-gemini" onclick="askGeminiSummary()">✨ Gemini Tóm tắt Báo cáo</button>
+                    <button class="btn-ai" onclick="showInstantSummary()">✨ Tóm tắt nội dung báo cáo</button>
                     <a href="baocao.docx" download class="btn-download-doc">⬇ Tải file Word (.docx)</a>
                 </div>
             </div>
 
-            <div class="gemini-panel">
-                <div class="gemini-header">
-                    <h4>🤖 Trợ Lý Gemini AI Phân Tích Báo Cáo & Số Liệu Nhóm 3</h4>
-                    <div class="api-key-bar">
-                        <input type="password" id="gemini-api-key-input" placeholder="Dán Gemini API Key...">
-                        <button onclick="saveGeminiKey()">Lưu Key</button>
-                    </div>
+            <!-- Hộp Hỏi Đáp Thông Minh chạy trực tiếp trên trình duyệt (siêu nhanh, không cần API Key) -->
+            <div class="ai-panel">
+                <div class="ai-ask-row">
+                    <input type="text" id="ai-question-input" placeholder="Nhập câu hỏi thắc mắc về bài báo cáo hoặc số liệu (vd: Giá gạo Shopee bao nhiêu? Người mua phản ứng thế nào?)..." onkeydown="if(event.key==='Enter') answerQuestionInstant()">
+                    <button onclick="answerQuestionInstant()">Trả lời ngay ➔</button>
                 </div>
 
-                <div class="gemini-ask-row">
-                    <input type="text" id="gemini-question-input" placeholder="Đặt câu hỏi bất kỳ về nội dung báo cáo hoặc số liệu Excel..." onkeydown="if(event.key==='Enter') askGeminiQuestion()">
-                    <button onclick="askGeminiQuestion()">Hỏi Gemini ➔</button>
+                <div class="ai-suggestions">
+                    <button class="chip-btn" onclick="quickAsk('tóm tắt')">📌 Tóm tắt ý chính</button>
+                    <button class="chip-btn" onclick="quickAsk('so sánh giá shopee và trực tiếp')">📊 So sánh giá Điểm A & B</button>
+                    <button class="chip-btn" onclick="quickAsk('khảo sát người mua phản ứng tăng giá')">🛒 Hành vi người mua</button>
+                    <button class="chip-btn" onclick="quickAsk('phỏng vấn người bán nguyên nhân nguồn cung')">🏪 Ý kiến người bán</button>
                 </div>
 
-                <div class="gemini-suggestions">
-                    <button class="chip-btn" onclick="quickAsk('Tóm tắt ngắn gọn nội dung chính và kết luận của báo cáo này.')">📌 Tóm tắt ý chính</button>
-                    <button class="chip-btn" onclick="quickAsk('So sánh giá bán gạo ST25 tại Điểm A và Điểm B (Shopee).')">📊 So sánh giá Điểm A & B</button>
-                    <button class="chip-btn" onclick="quickAsk('Tổng hợp hành vi của 10 người mua khi giá gạo ST25 tăng.')">🛒 Hành vi người mua</button>
-                    <button class="chip-btn" onclick="quickAsk('Nhận định của 3 người bán (B01, B02, B03) về nguyên nhân tăng giá?')">🏪 Ý kiến người bán</button>
-                </div>
-
-                <div id="gemini-output" class="gemini-output"></div>
+                <div id="ai-output" class="ai-output"></div>
             </div>
 
             <div id="word-viewer" class="word-viewer">
-                <p style="color: var(--text-muted); text-align: center;">Đang nạp nhanh nội dung từ file <strong>baocao.docx</strong>...</p>
+                <p style="color: var(--text-muted); text-align: center;">Cuộn tới đây hoặc bấm nút trên để nạp nội dung file <strong>baocao.docx</strong>...</p>
             </div>
         </div>
     </section>
@@ -1160,11 +1119,9 @@
     </footer>
 
     <script>
-        // ================= CẤU HÌNH LINK PROFILE & API KEY =================
-        const DEFAULT_GEMINI_API_KEY = ""; // Dán Gemini API Key miễn phí vào đây
-        const ADVISOR_PROFILE_URL = "https://www.tlu.edu.vn/"; // Link profile TS. Đào Mộng Anh
+        // ================= 1. CẤU HÌNH THÔNG TIN PROFILE GIẢNG VIÊN & 6 THÀNH VIÊN =================
+        const ADVISOR_PROFILE_URL = "https://www.tlu.edu.vn/";
 
-        // Cấu hình Tên, Nhiệm vụ và Link Profile của 6 Thành viên nhóm:
         const TEAM_CONFIG = [{
             id: 1,
             name: "Nguyễn Văn A (Nhóm trưởng)",
@@ -1228,13 +1185,13 @@
         let currentMediaList = [];
         let currentMediaIndex = 0;
         let originalReportHTML = "";
-        let reportPlainText = "";
-        let excelSummaryContext = "";
+        let reportParagraphs = [];
+        let wordLoaded = false;
         let searchMatches = [];
         let currentSearchIdx = -1;
 
         window.addEventListener('DOMContentLoaded', () => {
-            // 1. Gán ngay thông tin Profile Giảng viên & 6 Thành viên (Hiển thị tức thì 0ms)
+            // 1. Gán ngay thông tin Profile Giảng viên & 6 Thành viên (0ms)
             document.getElementById('advisor-profile-link').href = ADVISOR_PROFILE_URL;
             TEAM_CONFIG.forEach(m => {
                 const nameEl = document.getElementById(`m${m.id}-name`);
@@ -1245,108 +1202,159 @@
                 if (linkEl) linkEl.href = m.link;
             });
 
-            const savedKey = localStorage.getItem('gemini_api_key') || DEFAULT_GEMINI_API_KEY;
-            if (savedKey) document.getElementById('gemini-api-key-input').value = savedKey;
+            // Kiểm tra ảnh nền banner nếu có thì mới gắn để tránh request lỗi làm chậm
+            const bgImg = new Image();
+            bgImg.onload = () => document.getElementById('trang-chu').classList.add('has-bg');
+            bgImg.src = 'assets/banner-tlu.jpg';
 
-            // 2. Tải Excel trước để hiển thị bảng ngay lập tức, sau đó mới tải ngầm file Word
-            loadExcelData().then(() => {
-                setTimeout(loadWordReport, 150);
+            // 2. Tải Excel
+            initExcelWhenReady();
+
+            // 3. Lazy-load file Word chỉ khi người dùng cuộn gần tới mục #bao-cao
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !wordLoaded) {
+                    loadWordReport();
+                    observer.disconnect();
+                }
+            }, {
+                rootMargin: "300px"
             });
+            observer.observe(document.getElementById('bao-cao'));
         });
 
-        // ================= XỬ LÝ GEMINI AI =================
-        function getActiveGeminiKey() {
-            return document.getElementById('gemini-api-key-input').value.trim() || localStorage.getItem('gemini_api_key') || DEFAULT_GEMINI_API_KEY;
-        }
-
-        function saveGeminiKey() {
-            const key = document.getElementById('gemini-api-key-input').value.trim();
-            if (!key) return alert("Vui lòng nhập Gemini API Key trước khi lưu!");
-            localStorage.setItem('gemini_api_key', key);
-            alert("Đã lưu Gemini API Key thành công!");
-        }
-
-        function quickAsk(q) {
-            document.getElementById('gemini-question-input').value = q;
-            askGeminiQuestion();
-        }
-
-        function askGeminiSummary() {
-            callGeminiAPI("Viết bản tóm tắt ngắn gọn, súc tích và chuyên nghiệp về nội dung báo cáo khảo sát mặt hàng Gạo ST25 của Nhóm 3 (Đại học Thủy Lợi) gồm: Mục tiêu, Kết quả so sánh giá Điểm A và Shopee, Hành vi người mua & người bán, Kết luận chính.");
-        }
-
-        function askGeminiQuestion() {
-            const q = document.getElementById('gemini-question-input').value.trim();
-            if (!q) return alert("Vui lòng nhập câu hỏi!");
-            callGeminiAPI(q);
-        }
-
-        async function callGeminiAPI(userPrompt) {
-            const apiKey = getActiveGeminiKey();
-            const outputBox = document.getElementById('gemini-output');
-            outputBox.style.display = 'block';
-
-            if (!apiKey) {
-                outputBox.innerHTML = `<div style="color:#b45309; background:#fffbeb; padding:12px; border-radius:8px;">
-                    <strong>⚠️ Chưa có Gemini API Key:</strong> Lấy Key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#1d4ed8; font-weight:700;">Google AI Studio</a>, dán vào ô <b>Dán Gemini API Key</b> phía trên rồi bấm <b>Lưu Key</b>.
-                </div>`;
-                return;
-            }
-
-            outputBox.innerHTML = `<p style="color:#2563eb; font-weight:600;">⏳ Gemini đang phân tích dữ liệu...</p>`;
-
-            const promptContext = `Bạn là trợ lý AI của Nhóm 3 (Lớp 67KTD3, Đại học Thủy Lợi). Trả lời câu hỏi dựa trên dữ liệu khảo sát Gạo ST25 sau đây (ngắn gọn, rõ ý, in đậm số liệu):\n\n=== BÁO CÁO WORD ===\n${reportPlainText.slice(0, 22000)}\n\n=== SỐ LIỆU EXCEL ===\n${excelSummaryContext}\n\n=== CÂU HỎI ===\n${userPrompt}`;
-
-            try {
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        contents: [{
-                            parts: [{
-                                text: promptContext
-                            }]
-                        }],
-                        generationConfig: {
-                            temperature: 0.4
-                        }
-                    })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error ? .message || "Lỗi API");
-                const text = data.candidates ? .[0] ? .content ? .parts ? .[0] ? .text || "Không có phản hồi.";
-                outputBox.innerHTML = text
-                    .replace(/^### (.*$)/gim, '<h4>$1</h4>')
-                    .replace(/^## (.*$)/gim, '<h4>$1</h4>')
-                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                    .replace(/^\* (.*$)/gim, '<li>$1</li>')
-                    .replace(/^- (.*$)/gim, '<li>$1</li>')
-                    .replace(/\n/g, '<br>');
-            } catch (err) {
-                outputBox.innerHTML = `<p style="color:#dc2626;">❌ Lỗi: ${err.message}</p>`;
+        function initExcelWhenReady() {
+            if (typeof XLSX !== 'undefined') {
+                loadExcelData();
+            } else {
+                setTimeout(initExcelWhenReady, 50);
             }
         }
 
-        // ================= ĐỌC FILE WORD (TẢI NGẦM CHO NHANH) =================
+        // ================= 2. TẢI LƯỜI FILE WORD (MAMMOTH JS) =================
         async function loadWordReport() {
+            if (wordLoaded) return;
+            wordLoaded = true;
             const viewer = document.getElementById('word-viewer');
+            viewer.innerHTML = '<p style="color:#2563eb; text-align:center;">⏳ Đang mở file baocao.docx...</p>';
+
             try {
+                // Chỉ tải thư viện Mammoth khi thực sự cần đọc Word
+                if (typeof mammoth === 'undefined') {
+                    await new Promise((resolve, reject) => {
+                        const s = document.createElement('script');
+                        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
+                        s.onload = resolve;
+                        s.onerror = reject;
+                        document.head.appendChild(s);
+                    });
+                }
+
                 const res = await fetch('baocao.docx');
-                if (!res.ok) throw new Error('Chưa có file baocao.docx trong thư mục gốc.');
+                if (!res.ok) throw new Error('Chưa tìm thấy file baocao.docx trong thư mục gốc.');
                 const buffer = await res.arrayBuffer();
                 const result = await mammoth.convertToHtml({
                     arrayBuffer: buffer
                 });
                 originalReportHTML = result.value || '<p>File báo cáo trống.</p>';
                 viewer.innerHTML = originalReportHTML;
-                reportPlainText = viewer.innerText || "";
+
+                // Tách sẵn các đoạn văn để hệ thống Hỏi - Đáp tra cứu tức thì
+                reportParagraphs = Array.from(viewer.querySelectorAll('p, li, h1, h2, h3'))
+                    .map(el => el.innerText.trim())
+                    .filter(t => t.length > 25);
             } catch (err) {
-                viewer.innerHTML = `<p style="color:#b45309; text-align:center; padding:16px;">Chưa nạp được file <b>baocao.docx</b> (${err.message}). Đặt file Word vào cùng thư mục với <code>index.html</code> để hiển thị.</p>`;
+                viewer.innerHTML = `<p style="color:#b45309; text-align:center; padding:16px;">Chưa nạp được file <b>baocao.docx</b> (${err.message}). Đặt file Word vào cùng thư mục với <code>index.html</code>.</p>`;
             }
         }
 
+        // ================= 3. TÓM TẮT & HỎI ĐÁP SIÊU TỐC (CHẠY TẠI CHỖ 0ms) =================
+        async function showInstantSummary() {
+            if (!wordLoaded) await loadWordReport();
+            const out = document.getElementById('ai-output');
+            out.style.display = 'block';
+
+            out.innerHTML = `
+                <h4>📌 Tóm Tắt Trọng Tâm Báo Cáo & Dữ Liệu Khảo Sát (Nhóm 3)</h4>
+                <ul>
+                    <li><strong>Phạm vi & Đối tượng:</strong> Khảo sát cung – cầu và biến động giá mặt hàng thiết yếu <b>Gạo ST25</b> tại 2 kênh phân phối: Điểm A (<i>Tiệm gạo bà Trường</i> – Thôn Giữa Tốt Động, Hà Nội) và Điểm B (<i>Gian hàng Gạo ƠI</i> – sàn TMĐT Shopee) từ ngày <b>29/11/2026 đến 06/12/2026</b>.</li>
+                    <li><strong>Chênh lệch & Biến động giá:</strong> Giá tại kênh truyền thống (Điểm A) giữ ổn định ở mức <b>25.000 đ/kg</b> (biến động 0%). Trên Shopee (Điểm B), giá niêm yết 197.000 đ/túi 5kg; sau khi trừ voucher/khuyến mãi, giá thực trả trung bình đạt <b>32.431 đ/kg</b> (thấp nhất 28.860 đ/kg, cao nhất 34.672 đ/kg, tăng <b>7,32%</b> cuối kỳ), cao hơn Điểm A trung bình <b>7.431 đ/kg</b>.</li>
+                    <li><strong>Hành vi người tiêu dùng (10 mẫu):</strong> <b>60%</b> chọn mua tại cửa hàng gạo truyền thống; <b>60%</b> coi <i>Chất lượng cảm nhận</i> là yếu tố quyết định hàng đầu (0% chọn vì giá rẻ). Khi giá tăng, <b>50%</b> vẫn tiếp tục mua, <b>40%</b> chuyển sang loại gạo khác.</li>
+                    <li><strong>Phỏng vấn người bán (B01–B03):</strong> Giá nhập tăng trong tháng 10–11 do tác động thời tiết/mùa vụ và nhu cầu cận Tết. Kênh truyền thống chọn điều chỉnh tăng giá bán (khiến lượng khách giảm), trong khi gian hàng online kết hợp điều chỉnh giá và tung voucher sàn để giữ lượng đơn ổn định.</li>
+                </ul>
+            `;
+        }
+
+        function quickAsk(q) {
+            document.getElementById('ai-question-input').value = q;
+            answerQuestionInstant();
+        }
+
+        async function answerQuestionInstant() {
+            if (!wordLoaded) await loadWordReport();
+            const query = document.getElementById('ai-question-input').value.trim();
+            const out = document.getElementById('ai-output');
+            if (!query) return;
+
+            out.style.display = 'block';
+            const qLower = query.toLowerCase();
+
+            if (qLower.includes('tóm tắt')) {
+                showInstantSummary();
+                return;
+            }
+
+            // Tách từ khóa quan trọng trong câu hỏi để tìm đoạn khớp nhất trong file Word & Excel
+            const stopWords = ['là', 'gì', 'như', 'thế', 'nào', 'bao', 'nhiêu', 'của', 'và', 'các', 'có', 'không', 'tại', 'về', 'cho', 'biết'];
+            const keywords = qLower.split(/[\s,?.!]+/).filter(w => w.length >= 2 && !stopWords.includes(w));
+
+            // Tìm trong các đoạn văn file Word
+            const scored = reportParagraphs.map(p => {
+                const pLow = p.toLowerCase();
+                let score = 0;
+                keywords.forEach(kw => {
+                    if (pLow.includes(kw)) score += 2;
+                });
+                if (/\d+/.test(p)) score += 0.5;
+                return {
+                    text: p,
+                    score
+                };
+            }).filter(item => item.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+
+            // Bổ sung dữ liệu khớp từ Excel
+            let excelHits = [];
+            if (workbook) {
+                workbook.SheetNames.forEach(sName => {
+                    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sName], {
+                        header: 1,
+                        defval: ''
+                    });
+                    rows.forEach(r => {
+                        const rowStr = r.filter(Boolean).join(' | ');
+                        const rLow = rowStr.toLowerCase();
+                        if (rowStr.length > 10 && keywords.some(kw => rLow.includes(kw))) {
+                            excelHits.push(`[${sName}] ${rowStr}`);
+                        }
+                    });
+                });
+            }
+
+            let html = `<h4>💡 Kết Quả Trích Xuất Cho Câu Hỏi: "${query}"</h4>`;
+            if (scored.length > 0) {
+                html += `<p style="font-weight:600; color:#003b73; margin-top:6px;">📄 Từ nội dung báo cáo Word:</p><ul>` +
+                    scored.map(s => `<li>${s.text}</li>`).join('') + `</ul>`;
+            }
+            if (excelHits.length > 0) {
+                html += `<p style="font-weight:600; color:#003b73; margin-top:8px;">📊 Từ bảng số liệu Excel:</p><ul>` +
+                    excelHits.slice(0, 4).map(e => `<li>${e}</li>`).join('') + `</ul>`;
+            }
+            if (scored.length === 0 && excelHits.length === 0) {
+                html += `<p>Không tìm thấy đoạn trùng khớp trực tiếp với từ khóa của bạn. Bạn hãy thử hỏi về: <b>giá gạo ST25, Shopee, tiệm bà Trường, khảo sát người mua, phỏng vấn người bán</b>.</p>`;
+            }
+            out.innerHTML = html;
+        }
+
+        // Tìm kiếm & tô vàng từ khóa trong khung Word
         function searchInReport() {
             const keyword = document.getElementById('report-search-input').value.trim();
             const viewer = document.getElementById('word-viewer');
@@ -1400,7 +1408,7 @@
             document.getElementById('search-stats').textContent = `${currentSearchIdx + 1}/${searchMatches.length}`;
         }
 
-        // ================= ĐỌC FILE EXCEL =================
+        // ================= 4. ĐỌC FILE EXCEL =================
         async function loadExcelData() {
             try {
                 const res = await fetch('data.xlsx');
@@ -1410,9 +1418,6 @@
                     type: 'array'
                 });
 
-                excelSummaryContext = workbook.SheetNames.map(s => `--- ${s} ---\n${XLSX.utils.sheet_to_csv(workbook.Sheets[s])}`).join('\n').slice(0, 12000);
-
-                // Cập nhật tên thành viên từ Excel NẾU trong Excel có điền chữ (không ghi đè nếu Excel trống)
                 const infoSheet = workbook.Sheets['Thong_tin'];
                 if (infoSheet) {
                     const rows = XLSX.utils.sheet_to_json(infoSheet, {
@@ -1557,7 +1562,7 @@
             `).join('');
         }
 
-        // ================= LIGHTBOX =================
+        // ================= 5. LIGHTBOX =================
         function openLightbox(index) {
             currentMediaIndex = index;
             updateLightboxContent();

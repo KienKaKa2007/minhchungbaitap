@@ -41,6 +41,8 @@ tbody tr:hover td{background:#fafcfc}
 .ev{border:1px solid var(--accent);color:var(--accent);background:#fff;font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .ev:hover{background:var(--accent);color:#fff}
 .noev{color:var(--warn);font-size:13px}
+.fl{display:block;color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;margin:2px 0;word-break:break-all}
+.fl:hover{color:#0a4f49}
 .state{padding:48px 24px;text-align:center;color:var(--muted)}
 .state button,.pick{border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;padding:10px 18px;border-radius:8px;cursor:pointer;margin-top:12px}
 /* lightbox */
@@ -180,7 +182,7 @@ function renderRows(){
       if(s.evCols.has(ci)){
         const files = parseFiles(c);
         return files.length
-          ? `<td><button class="ev" data-r="${ri}" data-c="${ci}">Xem minh chứng (${files.length})</button></td>`
+          ? `<td>` + files.map((f,k)=>`<a href="#" class="fl" data-r="${ri}" data-c="${ci}" data-k="${k}">${esc(/^(https?:)?\/\//i.test(f.raw) ? "Link " + (k+1) : f.raw)}</a>`).join("") + `</td>`
           : `<td><span class="noev">Chưa có</span></td>`;
       }
       return `<td>${esc(c)}</td>`;
@@ -188,10 +190,11 @@ function renderRows(){
   });
   $("tb").innerHTML = html || `<tr><td colspan="${head.length}" class="state">Không có dòng nào khớp.</td></tr>`;
   $("tb").onclick = e => {
-    const b = e.target.closest(".ev"); if(!b) return;
+    const b = e.target.closest(".fl"); if(!b) return;
+    e.preventDefault();
     const row = s.rows[1 + +b.dataset.r];
     const title = row.find((x,k)=> !s.evCols.has(k) && String(x).trim()) || s.name;
-    openLb(parseFiles(row[+b.dataset.c]), `${s.name} – ${title}`);
+    openLb(parseFiles(row[+b.dataset.c]), `${s.name} – ${title}`, +b.dataset.k);
   };
 }
 
@@ -211,8 +214,8 @@ function parseFiles(cell){
 }
 
 let items = [], idx = 0;
-function openLb(list, title){
-  items = list; idx = 0;
+function openLb(list, title, start = 0){
+  items = list; idx = start;
   $("lbTitle").textContent = title;
   $("thumbs").innerHTML = items.map((f,i)=>`<button data-i="${i}" aria-label="Tệp ${i+1}">${
     f.type==="image" ? `<img src="${esc(f.url)}" alt="" loading="lazy" onerror="this.remove()">` : (f.type==="video"?"Video":"Link")
@@ -221,7 +224,7 @@ function openLb(list, title){
   $("prev").style.visibility = $("next").style.visibility = items.length>1 ? "visible" : "hidden";
   $("lb").classList.add("open");
   document.body.style.overflow = "hidden";
-  showItem(0);
+  showItem(start);
 }
 function showItem(i){
   idx = (i + items.length) % items.length;
